@@ -3,6 +3,8 @@ import { ethers } from "ethers";
 import "./App.css";
 
 // Replace with your deployed contract address after deployment
+// const CONTRACT_ADDRESS = "0x5c099979212Cd7A9851752BF7E1bAA02B3AC8996";
+// use yours so you can test admin
 const CONTRACT_ADDRESS = "0x";
 
 // Replace with your contract ABI after compilation
@@ -336,7 +338,7 @@ function App() {
       const donationContract = new ethers.Contract(
         CONTRACT_ADDRESS,
         CONTRACT_ABI,
-        signer,
+        signer
       );
       setContract(donationContract);
 
@@ -422,7 +424,7 @@ function App() {
         amount: ethers.formatEther(event.args.amount),
         message: event.args.message,
         timestamp: new Date(
-          Number(event.args.timestamp) * 1000,
+          Number(event.args.timestamp) * 1000
         ).toLocaleString(),
       }));
 
@@ -485,7 +487,7 @@ function App() {
         amount: ethers.formatEther(event.args.amount),
         cause: event.args.cause,
         timestamp: new Date(
-          Number(event.args.timestamp) * 1000,
+          Number(event.args.timestamp) * 1000
         ).toLocaleString(),
       }));
 
@@ -510,7 +512,7 @@ function App() {
       const tx = await contract.donate(
         donateForm.name,
         donateForm.message || "",
-        { value: amountInWei },
+        { value: amountInWei }
       );
 
       await tx.wait();
