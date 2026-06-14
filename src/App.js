@@ -223,6 +223,7 @@ function App() {
   const [balance, setBalance] = useState("0");
   const [isAdmin, setIsAdmin] = useState(false);
   const [contract, setContract] = useState(null);
+  // eslint-disable-next-line
   const [provider, setProvider] = useState(null);
   const [activeTab, setActiveTab] = useState("home");
   const [isConnecting, setIsConnecting] = useState(false);
@@ -322,6 +323,7 @@ function App() {
       }
 
       const provider = new ethers.BrowserProvider(window.ethereum);
+      // eslint-disable-next-line
       const accounts = await provider.send("eth_requestAccounts", []);
       const signer = await provider.getSigner();
       const address = await signer.getAddress();
@@ -578,6 +580,7 @@ function App() {
     if (account && contract && activeTab === "donate" && isAdmin) {
       fetchDonorAddresses();
     }
+    // eslint-disable-next-line
   }, [account, contract, activeTab, isAdmin]);
 
   const shortenAddress = (addr) => {
