@@ -5,7 +5,7 @@ import "./App.css";
 // Replace with your deployed contract address after deployment
 // const CONTRACT_ADDRESS = "0x5c099979212Cd7A9851752BF7E1bAA02B3AC8996";
 // use yours so you can test admin
-const CONTRACT_ADDRESS = "0x";
+const CONTRACT_ADDRESS = "0x5c099979212Cd7A9851752BF7E1bAA02B3AC8996";
 
 // Replace with your contract ABI after compilation
 const CONTRACT_ABI = [
